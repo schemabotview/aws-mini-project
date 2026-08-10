@@ -1,0 +1,43 @@
+{
+	"Version": "2012-10-17",
+	"Statement": [
+		{
+			"Sid": "CloudWatchCreateLogGroup",
+			"Effect": "Allow",
+			"Action": "logs:CreateLogGroup",
+			"Resource": "arn:aws:logs:eu-west-2:743737183475:*"
+		},
+		{
+			"Sid": "CloudWatchWriteLogs",
+			"Effect": "Allow",
+			"Action": [
+				"logs:CreateLogStream",
+				"logs:PutLogEvents"
+			],
+			"Resource": [
+				"arn:aws:logs:eu-west-2:743737183475:log-group:/aws/lambda/ganesh-aws-mini-project-lambda:*"
+			]
+		},
+		{
+			"Sid": "ReadSourceBucket",
+			"Effect": "Allow",
+			"Action": "s3:GetObject",
+			"Resource": "arn:aws:s3:::ganesh-aws-mini-project-bucket/*"
+		},
+		{
+			"Sid": "ReadWriteTargetBucket",
+			"Effect": "Allow",
+			"Action": [
+				"s3:GetObject",
+				"s3:PutObject"
+			],
+			"Resource": "arn:aws:s3:::ganesh-aws-mini-project-target/*"
+		},
+		{
+			"Sid": "ListTargetBucket",
+			"Effect": "Allow",
+			"Action": "s3:ListBucket",
+			"Resource": "arn:aws:s3:::ganesh-aws-mini-project-target"
+		}
+	]
+}
